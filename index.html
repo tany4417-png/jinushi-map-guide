@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地権者マップ 使い方ガイド（iPhone版）</title>
+<style>
+  :root{
+    --ink:#1f2933; --sub:#5b6672; --line:#e3e7ec; --bg:#f5f7fa; --card:#ffffff;
+    --accent:#2f855a; --accent-d:#276749;
+    --none:#ffa726; --mikomi:#42a5f5; --yotei:#ab47bc; --ng:#ef5350;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.75; -webkit-text-size-adjust:100%;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 64px;}
+
+  header{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;
+    margin:0 -16px 20px;padding:34px 24px 30px;}
+  header .kicker{font-size:13px;opacity:.9;letter-spacing:.08em;margin:0 0 6px;}
+  header h1{font-size:26px;margin:0 0 8px;line-height:1.35;}
+  header p{margin:0;font-size:14px;opacity:.95;}
+
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 18px;margin:0 0 18px;}
+  h2{font-size:19px;margin:0 0 14px;display:flex;align-items:center;gap:10px;}
+  h2 .no{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-size:15px;font-weight:700;}
+  h3{font-size:15px;margin:18px 0 6px;color:var(--accent-d);}
+  p{margin:0 0 10px;} .sub{color:var(--sub);font-size:13.5px;}
+
+  .access{display:grid;gap:10px;}
+  .field{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfcfe;}
+  .field .lbl{font-size:12px;color:var(--sub);margin:0 0 3px;}
+  .field .val{font-size:15px;font-weight:600;word-break:break-all;font-family:"SFMono-Regular",Consolas,monospace;}
+
+  .steps{counter-reset:st;display:grid;gap:12px;}
+  .step{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 52px;background:#fbfcfe;}
+  .step::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:13px;
+    width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:14px;}
+  .step b{display:block;margin-bottom:2px;}
+
+  .fig{margin:8px 0 4px;display:flex;justify-content:center;}
+  .phone{width:230px;border:3px solid #2b2f36;border-radius:26px;background:#2b2f36;padding:8px;}
+  .screen{background:#e9eef0;border-radius:18px;overflow:hidden;position:relative;height:400px;}
+  .topbar{display:flex;gap:5px;padding:8px;align-items:center;}
+  .searchbox{flex:1;background:#fff;border:1px solid #b9c0c7;border-radius:7px;
+    padding:8px;font-size:11px;color:#8a919a;position:relative;}
+  .tbtn{background:#fff;border:1px solid #b9c0c7;border-radius:7px;padding:8px 7px;font-size:11px;position:relative;}
+  .maparea{position:absolute;inset:52px 0 26px;background:linear-gradient(#dfe8e0,#e7ede9);}
+  .maparea::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(#00000008 1px,transparent 1px),linear-gradient(90deg,#00000008 1px,transparent 1px);
+    background-size:26px 26px;}
+  .pin{position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;
+    box-shadow:0 1px 3px #0006;transform:translate(-50%,-50%);}
+  .lab{position:absolute;transform:translate(-50%,-50%);background:#ffffffe8;border:1px solid #888;
+    border-radius:6px;padding:0 5px;font-size:10px;white-space:nowrap;box-shadow:0 1px 2px #0004;}
+  .legend{position:absolute;left:6px;bottom:6px;background:#ffffffe6;border-radius:6px;
+    padding:3px 6px;font-size:9px;color:#333;}
+  .mk{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px #0007;z-index:3;}
+
+  .callouts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;}
+  .callouts li{display:flex;gap:10px;align-items:flex-start;font-size:14px;}
+  .callouts .b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px;}
+
+  .colors{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .color{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
+  .color .dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0005;flex:none;}
+  .color b{font-size:14px;}
+
+  ul.plain{margin:6px 0 0;padding-left:1.2em;} ul.plain li{margin:4px 0;}
+  .faq{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px;}
+  .faq:first-of-type{border-top:0;padding-top:0;margin-top:0;}
+  .faq b{color:var(--accent-d);}
+  .tip{background:#eef7f1;border:1px solid #cfe6d8;border-radius:10px;padding:11px 13px;font-size:13.5px;margin:12px 0 0;}
+  .warn{background:#fff7e6;border:1px solid #f0c674;color:#8a5a00;border-radius:12px;padding:13px 15px;margin:0 0 16px;font-size:14px;}
+  .warn b{color:#7a4e00;}
+  footer{text-align:center;color:var(--sub);font-size:12px;margin-top:26px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">TEA ENERGY / 茶畑 地権者リサーチ</p>
+    <h1>地権者マップ 使い方ガイド<br>（iPhone版）</h1>
+    <p>登記簿の地権者を地図に表示し、名前で探して、営業状況を色で管理するツールです。</p>
+  </header>
+
+  <!-- アクセス情報 -->
+  <section>
+    <h2><span class="no">0</span>アクセス情報</h2>
+    <p class="sub">下のURLを開き、共通のGoogleアカウントでログインして使います。全員で同じアカウントを共有します。</p>
+    <div class="access">
+      <div class="field">
+        <div class="lbl">地図のURL（Safariで開く）</div>
+        <div class="val">https://script.google.com/macros/s/AKfycbzQoRM2gYLNfAf-uoMWt--FjLLDCqD_9cuYCqRpq8088qOxWkL2NyiN4TfYd4Mm9hbMOw/exec</div>
+      </div>
+      <div class="field">
+        <div class="lbl">ログイン用のGoogleアカウント</div>
+        <div class="val">管理者から別途お伝えします</div>
+      </div>
+    </div>
+    <div class="tip">初回だけ設定が必要です。次の「はじめの設定」を上から順にやれば、2回目以降はホーム画面のアイコンから一発で開けます。</div>
+  </section>
+
+  <!-- はじめの設定 -->
+  <section>
+    <h2><span class="no">1</span>はじめの設定</h2>
+    <div class="warn"><b>LINEなどのアプリの中から開かないでください。</b><br>
+      LINEやInstagramなどのアプリ内ブラウザで開くと、ログインでエラーになります。
+      URLを<b>長押しでコピー</b>し、<b>Safari を自分で開いて</b>、上のアドレス欄に貼り付けて開いてください。</div>
+    <div class="steps">
+      <div class="step"><b>Safariで地図のURLを開く</b>
+        <span class="sub">上の「地図のURL」をコピーして、iPhoneの<b>Safari</b>で開きます（Chromeでも可）。</span></div>
+      <div class="step"><b>共通アカウントでログイン</b>
+        <span class="sub">Googleのログインを求められたら、<b>管理者から共有されたGoogleアカウント</b>（メールアドレスとパスワード）でログインします。
+        「このアプリを信頼しますか」等が出たら許可してください。</span></div>
+      <div class="step"><b>位置情報を「許可」</b>
+        <span class="sub">現在地を地図に出すため、位置情報の確認が出たら「許可」を選びます（使わなければスキップでも可）。</span></div>
+      <div class="step"><b>ホーム画面に追加</b>
+        <span class="sub">画面下の<b>共有ボタン</b>（□に↑）→<b>「ホーム画面に追加」</b>。次からはホーム画面のアイコンをタップすれば、アプリのようにすぐ開けます。</span></div>
+    </div>
+    <div class="tip">ログインは基本1回きりです。しばらく使っていて開けなくなったら、もう一度URLを開いてログインし直してください。</div>
+  </section>
+
+  <!-- 画面の見かた -->
+  <section>
+    <h2><span class="no">2</span>画面の見かた</h2>
+    <div class="fig">
+      <div class="phone"><div class="screen">
+        <div class="topbar">
+          <div class="searchbox">名前・住所で検索<span class="mk" style="top:-9px;right:-9px">1</span></div>
+          <div class="tbtn">現在地<span class="mk" style="top:-9px;right:-9px">2</span></div>
+          <div class="tbtn">⚙<span class="mk" style="top:-9px;right:-9px">3</span></div>
+        </div>
+        <div class="maparea">
+          <div class="lab" style="top:26%;left:52%">山田太郎</div>
+          <div class="pin" style="top:36%;left:52%;background:var(--none)"></div>
+          <div class="pin" style="top:50%;left:30%;background:var(--mikomi)"></div>
+          <div class="pin" style="top:58%;left:70%;background:var(--yotei)">
+            <span class="mk" style="top:-14px;left:2px">4</span></div>
+          <div class="pin" style="top:72%;left:44%;background:var(--ng)"></div>
+        </div>
+        <div class="legend">オレンジ=未設定 青=見込み 紫=訪問予定 赤=NG<span class="mk" style="top:-10px;right:-8px">5</span></div>
+      </div></div>
+    </div>
+    <ul class="callouts">
+      <li><span class="b">1</span><span><b>検索窓</b>：名前・住所・エリアで探します。</span></li>
+      <li><span class="b">2</span><span><b>現在地</b>：今いる場所へ地図を移動します。</span></li>
+      <li><span class="b">3</span><span><b>⚙（歯車）</b>：登記簿の取り込み・住所変換のボタンが出ます（担当者向け・後半で説明）。</span></li>
+      <li><span class="b">4</span><span><b>ピン</b>：地権者の場所です。<b>色が営業状況</b>を表します。タップで詳細が開きます。</span></li>
+      <li><span class="b">5</span><span><b>凡例</b>：色の意味と、今表示している件数が出ます。</span></li>
+    </ul>
+    <div class="tip">地図は<b>指1本でスワイプ</b>して動かせます。拡大・縮小は2本指のピンチです。</div>
+  </section>
+
+  <!-- 基本の使い方 -->
+  <section>
+    <h2><span class="no">3</span>基本の使い方</h2>
+
+    <h3>名前や住所で探す</h3>
+    <p class="sub">上の検索窓に打つと候補が出ます。候補をタップすると、その人の場所が画面の中央に来ます。ほかのピンも消えずに表示されたままです。</p>
+
+    <h3>ピンの詳細を見る／編集する</h3>
+    <ul class="plain">
+      <li>ピンを<b>タップ</b>すると詳細が開きます。</li>
+      <li>1人が複数の土地を持つ場合は、<b>地番の見出しをタップ</b>すると、その土地の詳細が開きます（畳んで見やすくしています）。</li>
+      <li>内容を書き換えて<b>「保存」</b>を押すと反映されます。<b>ステータス</b>を選ぶとピンの色が変わります。</li>
+      <li>地図の何もない所をタップすると詳細が閉じます。</li>
+    </ul>
+
+    <h3>登記簿（PDF）を開く</h3>
+    <p class="sub">詳細の中の<b>「登記簿を開く」</b>で、その土地の登記簿PDFが開きます。</p>
+
+    <h3>その場所まで案内してもらう</h3>
+    <p class="sub">詳細の<b>「経路案内」</b>を押すと、Googleマップのナビが立ち上がります。</p>
+
+    <h3>古い地名・合併前の住所でも大丈夫</h3>
+    <p class="sub">登記簿の住所が古い地名や市町村合併前の表記（例：榛原郡榛原町 → 牧之原市）でも、自動で今の地名に直して正しい場所に表示します。登記簿どおりの元の住所は、詳細の「備考」に残しています。</p>
+  </section>
+
+  <!-- 色 -->
+  <section>
+    <h2><span class="no">4</span>ピンの色（営業ステータス）</h2>
+    <div class="colors">
+      <div class="color"><span class="dot" style="background:var(--none)"></span><b>オレンジ＝未設定</b></div>
+      <div class="color"><span class="dot" style="background:var(--mikomi)"></span><b>青＝見込み</b></div>
+      <div class="color"><span class="dot" style="background:var(--yotei)"></span><b>紫＝訪問予定</b></div>
+      <div class="color"><span class="dot" style="background:var(--ng)"></span><b>赤＝NG</b></div>
+    </div>
+    <div class="tip">ピンを開いて「ステータス」を選び、保存すると色が変わります。訪問して回った結果をここに反映していきます。</div>
+  </section>
+
+  <!-- 取り込み（担当者向け） -->
+  <section>
+    <h2><span class="no">5</span>登記簿を追加する（担当者向け）</h2>
+    <p class="sub">新しい登記簿を地図に載せる作業です。取り込み担当の方だけ使えば大丈夫です。</p>
+    <div class="steps">
+      <div class="step"><b>PDFをフォルダに入れる</b>
+        <span class="sub">Google Driveアプリで、マイドライブの<b>「登記簿取り込み」</b>フォルダに登記簿PDFを入れます。</span></div>
+      <div class="step"><b>取り込む</b>
+        <span class="sub">地図の<b>⚙ →「登記簿を取り込む」</b>。1回で最大30件です。多いときは<b>終わりの表示が出るまで画面を開いたまま</b>待ち、「残りあり」と出たらもう一度押します。</span></div>
+      <div class="step"><b>住所を変換する</b>
+        <span class="sub">続けて<b>⚙ →「住所を変換」</b>を押すと、地図にピンが出ます。（同じ登記簿を二重に入れても、重複は自動でスキップされます。）</span></div>
+    </div>
+    <div class="tip">読み取りは自動ですが、まれに要確認のものがあります。ピンを開いて内容と登記簿PDFを照らし、必要なら直して保存してください。</div>
+  </section>
+
+  <!-- 困ったとき -->
+  <section>
+    <h2><span class="no">6</span>困ったとき</h2>
+    <div class="faq"><b>検索の候補が出ない</b><br><span class="sub">数文字入れて少し待ってください。ヒットが無いと候補は出ません。</span></div>
+    <div class="faq"><b>ピンが表示されない</b><br><span class="sub">取り込んだあとに「住所を変換」を実行したか確認してください。位置が曖昧なものは安全のため地図に出しません。</span></div>
+    <div class="faq"><b>変更が反映されない／表示が古い</b><br><span class="sub">一度アプリ（ページ）を閉じて開き直してください。</span></div>
+    <div class="faq"><b>LINEから開くとエラーになる</b><br><span class="sub">アプリ内ブラウザは非対応です。URLをコピーしてSafariに貼り付けて開いてください（設定の最初の注意も参照）。</span></div>
+  </section>
+
+  <footer>
+    地権者マップ 使い方ガイド（iPhone版）
+  </footer>
+
+</div>
+</body>
+</html>
