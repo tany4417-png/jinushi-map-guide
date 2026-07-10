@@ -8,7 +8,7 @@
   :root{
     --ink:#1f2933; --sub:#5b6672; --line:#e3e7ec; --bg:#f5f7fa; --card:#ffffff;
     --accent:#2f855a; --accent-d:#276749;
-    --none:#ffa726; --mikomi:#42a5f5; --yotei:#ab47bc; --ng:#ef5350;
+    --none:#ffa726; --mikomi:#42a5f5; --yotei:#ab47bc; --ng:#ef5350; --kakunin:#333;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
@@ -16,6 +16,7 @@
     line-height:1.75; -webkit-text-size-adjust:100%;}
   .wrap{max-width:720px;margin:0 auto;padding:0 16px 64px;}
 
+  /* ヘッダー */
   header{background:linear-gradient(135deg,var(--accent),var(--accent-d));color:#fff;
     margin:0 -16px 20px;padding:34px 24px 30px;}
   header .kicker{font-size:13px;opacity:.9;letter-spacing:.08em;margin:0 0 6px;}
@@ -30,11 +31,13 @@
   h3{font-size:15px;margin:18px 0 6px;color:var(--accent-d);}
   p{margin:0 0 10px;} .sub{color:var(--sub);font-size:13.5px;}
 
+  /* アクセス情報 */
   .access{display:grid;gap:10px;}
   .field{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:#fbfcfe;}
   .field .lbl{font-size:12px;color:var(--sub);margin:0 0 3px;}
   .field .val{font-size:15px;font-weight:600;word-break:break-all;font-family:"SFMono-Regular",Consolas,monospace;}
 
+  /* 手順ステップ */
   .steps{counter-reset:st;display:grid;gap:12px;}
   .step{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 52px;background:#fbfcfe;}
   .step::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:13px;
@@ -42,6 +45,7 @@
     display:grid;place-items:center;font-weight:700;font-size:14px;}
   .step b{display:block;margin-bottom:2px;}
 
+  /* 端末モック */
   .fig{margin:8px 0 4px;display:flex;justify-content:center;}
   .phone{width:230px;border:3px solid #2b2f36;border-radius:26px;background:#2b2f36;padding:8px;}
   .screen{background:#e9eef0;border-radius:18px;overflow:hidden;position:relative;height:400px;}
@@ -49,7 +53,8 @@
   .searchbox{flex:1;background:#fff;border:1px solid #b9c0c7;border-radius:7px;
     padding:8px;font-size:11px;color:#8a919a;position:relative;}
   .tbtn{background:#fff;border:1px solid #b9c0c7;border-radius:7px;padding:8px 7px;font-size:11px;position:relative;}
-  .maparea{position:absolute;inset:52px 0 26px;background:linear-gradient(#dfe8e0,#e7ede9);}
+  .maparea{position:absolute;inset:52px 0 26px;background:
+    linear-gradient(#dfe8e0,#e7ede9);}
   .maparea::before{content:"";position:absolute;inset:0;
     background-image:linear-gradient(#00000008 1px,transparent 1px),linear-gradient(90deg,#00000008 1px,transparent 1px);
     background-size:26px 26px;}
@@ -62,11 +67,32 @@
   .mk{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
     display:grid;place-items:center;font-size:12px;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px #0007;z-index:3;}
 
+  /* ボトムシート（詳細画面）のモック */
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px 14px 0 0;
+    box-shadow:0 -3px 14px #0003;padding:0 12px 12px;z-index:4;height:58%;}
+  .sheet .grab{width:36px;height:5px;border-radius:99px;background:#d7dade;margin:8px auto 6px;}
+  .sheet .stbar{height:3px;border-radius:99px;margin:0 -12px 8px;}
+  .sheet .s-head{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+  .sheet .s-name{font-size:13px;font-weight:700;flex:1;}
+  .sheet .s-badge{font-size:9px;color:#fff;border-radius:99px;padding:2px 7px;}
+  .sheet .s-x{width:18px;height:18px;border-radius:50%;background:#eef0f3;color:#6b7280;
+    font-size:10px;display:grid;place-items:center;}
+  .sheet .s-sub{font-size:9.5px;color:var(--sub);margin-bottom:8px;}
+  .sheet .s-row{display:flex;gap:5px;margin-bottom:6px;}
+  .sheet .s-dir{flex:1.3;background:var(--mikomi);color:#fff;border-radius:7px;
+    padding:8px;font-size:10px;text-align:center;font-weight:600;}
+  .sheet .s-chip{flex:1;border:1.3px solid #d1d5db;border-radius:7px;padding:8px;
+    font-size:10px;text-align:center;font-weight:600;background:#fff;}
+  .sheet .s-date{border:1.3px solid #d1d5db;border-radius:7px;padding:7px 9px;font-size:10px;
+    display:flex;align-items:center;gap:6px;}
+  .sheet .s-date .dv{font-weight:600;} .sheet .s-date .dr{color:var(--mikomi);margin-left:auto;}
+
   .callouts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;}
   .callouts li{display:flex;gap:10px;align-items:flex-start;font-size:14px;}
   .callouts .b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;
     display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px;}
 
+  /* 色の凡例 */
   .colors{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .color{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;}
   .color .dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px #0005;flex:none;}
@@ -145,16 +171,17 @@
           <div class="pin" style="top:58%;left:70%;background:var(--yotei)">
             <span class="mk" style="top:-14px;left:2px">4</span></div>
           <div class="pin" style="top:72%;left:44%;background:var(--ng)"></div>
+          <div class="pin" style="top:44%;left:78%;background:var(--kakunin)"></div>
         </div>
-        <div class="legend">オレンジ=未設定 青=見込み 紫=訪問予定 赤=NG<span class="mk" style="top:-10px;right:-8px">5</span></div>
+        <div class="legend">オレンジ=未設定 青=見込み 紫=訪問予定 赤=NG 黒=要確認<span class="mk" style="top:-10px;right:-8px">5</span></div>
       </div></div>
     </div>
     <ul class="callouts">
       <li><span class="b">1</span><span><b>検索窓</b>：名前・住所・エリアで探します。</span></li>
       <li><span class="b">2</span><span><b>現在地</b>：今いる場所へ地図を移動します。</span></li>
-      <li><span class="b">3</span><span><b>⚙（歯車）</b>：登記簿の取り込み・住所変換のボタンが出ます（担当者向け・後半で説明）。</span></li>
-      <li><span class="b">4</span><span><b>ピン</b>：地権者の場所です。<b>色が営業状況</b>を表します。タップで詳細が開きます。</span></li>
-      <li><span class="b">5</span><span><b>凡例</b>：色の意味と、今表示している件数が出ます。</span></li>
+      <li><span class="b">3</span><span><b>⚙（歯車）</b>：登記簿の取り込み・住所変換・要確認の確認ができます（担当者向け・後半で説明）。</span></li>
+      <li><span class="b">4</span><span><b>ピン</b>：地権者の場所です。<b>色が営業状況</b>を表します。タップすると<b>下から詳細画面</b>が出ます。</span></li>
+      <li><span class="b">5</span><span><b>凡例</b>：色の意味と件数が出ます。色をタップすると、その色だけに<b>絞り込み</b>できます（もう一度タップで解除）。</span></li>
     </ul>
     <div class="tip">地図は<b>指1本でスワイプ</b>して動かせます。拡大・縮小は2本指のピンチです。</div>
   </section>
@@ -164,36 +191,83 @@
     <h2><span class="no">3</span>基本の使い方</h2>
 
     <h3>名前や住所で探す</h3>
-    <p class="sub">上の検索窓に打つと候補が出ます。候補をタップすると、その人の場所が画面の中央に来ます。ほかのピンも消えずに表示されたままです。</p>
+    <p class="sub">上の検索窓に打つと候補が出ます。候補をタップすると、その人の場所が画面の中央に来ます。ほかのピンも消えずに表示されたままです。検索窓の右の<b>✕</b>で入力を消せます。</p>
 
-    <h3>ピンの詳細を見る／編集する</h3>
+    <h3>詳細画面（下から出るシート）</h3>
+    <p class="sub">ピンをタップすると、画面の下から詳細のシートが出ます。地図とピンは見えたままです。</p>
+    <div class="fig">
+      <div class="phone"><div class="screen">
+        <div class="topbar">
+          <div class="searchbox">名前・住所で検索</div>
+          <div class="tbtn">現在地</div><div class="tbtn">⚙</div>
+        </div>
+        <div class="maparea"></div>
+        <div class="sheet">
+          <div class="grab"></div>
+          <div class="stbar" style="background:var(--mikomi)"></div>
+          <div class="s-head">
+            <span class="s-name">山田太郎</span>
+            <span class="s-badge" style="background:var(--mikomi)">見込み</span>
+            <span class="s-x">✕</span>
+          </div>
+          <div class="s-sub">前回 7/8 不在　・　次回 7/17(金) あと7日</div>
+          <div class="s-row">
+            <div class="s-dir">経路案内</div>
+            <div class="s-chip">不在</div>
+            <div class="s-chip">話せた</div>
+          </div>
+          <div class="s-date"><span>次回予定</span><span class="dv">7/17(金)</span><span class="dr">あと7日</span></div>
+        </div>
+      </div></div>
+    </div>
     <ul class="plain">
-      <li>ピンを<b>タップ</b>すると詳細が開きます。</li>
-      <li>1人が複数の土地を持つ場合は、<b>地番の見出しをタップ</b>すると、その土地の詳細が開きます（畳んで見やすくしています）。</li>
-      <li>内容を書き換えて<b>「保存」</b>を押すと反映されます。<b>ステータス</b>を選ぶとピンの色が変わります。</li>
-      <li>地図の何もない所をタップすると詳細が閉じます。</li>
+      <li><b>半分の表示</b>：名前・営業状況・前回/次回・経路案内・訪問記録がすぐ使えます。</li>
+      <li><b>広げる</b>：シートを<b>上にスワイプ</b>、または名前や「詳細を見る」をタップすると広がって、住所・地番・登記簿・編集が出ます。</li>
+      <li><b>閉じる</b>：右上の<b>✕</b>、またはシートを<b>下にスワイプ</b>します。<b>地図をタップしても閉じません</b>（誤操作で消えないようにしています）。</li>
     </ul>
 
-    <h3>登記簿（PDF）を開く</h3>
-    <p class="sub">詳細の中の<b>「登記簿を開く」</b>で、その土地の登記簿PDFが開きます。</p>
+    <h3>訪問した記録をつける</h3>
+    <ul class="plain">
+      <li><b>「不在」「話せた」</b>をタップすると、その場で記録されます（保存ボタンは要りません）。訪問した日が自動で残ります。</li>
+      <li><b>次回予定</b>の日付をタップしてカレンダーで選ぶと、その場で保存されます。「7/17(金) あと7日」のように残り日数も出ます。</li>
+    </ul>
 
-    <h3>その場所まで案内してもらう</h3>
-    <p class="sub">詳細の<b>「経路案内」</b>を押すと、Googleマップのナビが立ち上がります。</p>
+    <h3>営業ステータスを変える</h3>
+    <p class="sub"><b>ステータス</b>（未設定・見込み・訪問予定・NG）をタップすると、その場で保存されてピンの色が変わります。複数の土地を持つ人は、全部の土地にまとめて反映されます。</p>
+
+    <h3>内容を修正する</h3>
+    <p class="sub">編集は2種類あります。目的で使い分けてください。</p>
+    <ul class="plain">
+      <li><b>地権者の情報</b>（住所・地目・エリア・備考・訪問日・履歴）：シートを広げて<b>「地権者の情報」の編集</b>から直します。<b>その人の全部の土地に反映</b>されます。</li>
+      <li><b>筆ごとの情報</b>（名前・地番・地目・面積・備考）：各土地の<b>「編集」</b>から、その土地だけを直します。</li>
+    </ul>
+    <div class="tip">編集は全画面になり、上に「キャンセル／保存」が出ます。書きかけで閉じようとすると確認が出るので、うっかり消える心配はありません。</div>
+
+    <h3>登記簿（PDF）を開く／経路案内</h3>
+    <p class="sub">シートを広げると、各土地に<b>「登記簿を開く」</b>があり、その土地の登記簿PDFが開きます。半分の表示にある<b>「経路案内」</b>を押すと、Googleマップのナビが立ち上がります。</p>
 
     <h3>古い地名・合併前の住所でも大丈夫</h3>
     <p class="sub">登記簿の住所が古い地名や市町村合併前の表記（例：榛原郡榛原町 → 牧之原市）でも、自動で今の地名に直して正しい場所に表示します。登記簿どおりの元の住所は、詳細の「備考」に残しています。</p>
+    <div class="tip">住所を直しても場所を特定できないときは、ピンが元の位置に<b>黒丸（破線）</b>のまま残ります。⚙の「要確認の登記簿」か、シートの変換状態欄で確認してください。</div>
   </section>
 
   <!-- 色 -->
   <section>
-    <h2><span class="no">4</span>ピンの色（営業ステータス）</h2>
+    <h2><span class="no">4</span>ピンの色</h2>
+    <h3>営業ステータス（4色）</h3>
     <div class="colors">
       <div class="color"><span class="dot" style="background:var(--none)"></span><b>オレンジ＝未設定</b></div>
       <div class="color"><span class="dot" style="background:var(--mikomi)"></span><b>青＝見込み</b></div>
       <div class="color"><span class="dot" style="background:var(--yotei)"></span><b>紫＝訪問予定</b></div>
       <div class="color"><span class="dot" style="background:var(--ng)"></span><b>赤＝NG</b></div>
     </div>
-    <div class="tip">ピンを開いて「ステータス」を選び、保存すると色が変わります。訪問して回った結果をここに反映していきます。</div>
+    <div class="tip">ピンを開いて「ステータス」をタップすると、その場で色が変わります。訪問して回った結果をここに反映していきます。</div>
+
+    <h3>黒＝要確認（場所がずれているかも）</h3>
+    <div class="colors">
+      <div class="color"><span class="dot" style="background:var(--kakunin)"></span><b>黒＝要確認</b></div>
+    </div>
+    <p class="sub">住所から正確な場所まで特定できなかったピンは<b>黒丸</b>になります。だいたいの位置には出ていますが、<b>実際の場所とずれている可能性</b>があります。タップすると注意書きが出ます。登記簿を見て住所を直すと、通常のピンに戻ります（直し方は次の「担当者向け」を参照）。</p>
   </section>
 
   <!-- 取り込み（担当者向け） -->
@@ -208,14 +282,26 @@
       <div class="step"><b>住所を変換する</b>
         <span class="sub">続けて<b>⚙ →「住所を変換」</b>を押すと、地図にピンが出ます。（同じ登記簿を二重に入れても、重複は自動でスキップされます。）</span></div>
     </div>
-    <div class="tip">読み取りは自動ですが、まれに要確認のものがあります。ピンを開いて内容と登記簿PDFを照らし、必要なら直して保存してください。</div>
+
+    <h3>要確認のものを直す</h3>
+    <p class="sub">読み取りは自動ですが、住所から場所を特定できないものが出ることがあります。これらは<b>黒丸のピン</b>になり、住所そのものが読めなかったものは地図に出ません。</p>
+    <div class="steps">
+      <div class="step"><b>⚙ →「要確認の登記簿」を開く</b>
+        <span class="sub">場所が特定できていない地権者の一覧が出ます。地図に出ていないものも、ここにまとまります。</span></div>
+      <div class="step"><b>登記簿を見て住所を直す</b>
+        <span class="sub">一覧の<b>「登記簿を開く」</b>でPDFを確認し、その人の詳細（またはシート）で住所を正しく直します。</span></div>
+      <div class="step"><b>もう一度「住所を変換」</b>
+        <span class="sub">⚙ →「住所を変換」を押すと、直した住所で場所を取り直します。うまくいけば通常のピンに変わります。</span></div>
+    </div>
   </section>
 
   <!-- 困ったとき -->
   <section>
     <h2><span class="no">6</span>困ったとき</h2>
     <div class="faq"><b>検索の候補が出ない</b><br><span class="sub">数文字入れて少し待ってください。ヒットが無いと候補は出ません。</span></div>
-    <div class="faq"><b>ピンが表示されない</b><br><span class="sub">取り込んだあとに「住所を変換」を実行したか確認してください。位置が曖昧なものは安全のため地図に出しません。</span></div>
+    <div class="faq"><b>ピンが表示されない</b><br><span class="sub">取り込んだあとに「住所を変換」を実行したか確認してください。住所そのものを特定できなかったものは地図に出ません。⚙の<b>「要確認の登記簿」</b>から確認して住所を直せます。</span></div>
+    <div class="faq"><b>黒いピンがある</b><br><span class="sub">場所を正確に特定できなかった地権者です。だいたいの位置には出ていますが、実際とずれている場合があります。登記簿を見て住所を直し、「住所を変換」で取り直してください。</span></div>
+    <div class="faq"><b>詳細画面（シート）の閉じ方が分からない</b><br><span class="sub">右上の<b>✕</b>、またはシートを下にスワイプします。地図をタップしても閉じません。</span></div>
     <div class="faq"><b>変更が反映されない／表示が古い</b><br><span class="sub">一度アプリ（ページ）を閉じて開き直してください。</span></div>
     <div class="faq"><b>LINEから開くとエラーになる</b><br><span class="sub">アプリ内ブラウザは非対応です。URLをコピーしてSafariに貼り付けて開いてください（設定の最初の注意も参照）。</span></div>
   </section>
